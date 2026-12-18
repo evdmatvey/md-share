@@ -1,5 +1,5 @@
 import { ErrorBoundary } from '@shared/ui/error-boundary';
-import { AppProviders } from './providers/AppProviders';
+import { AppProviders } from './AppProviders';
 import { AppRouter } from './router';
 
 export const App = () => {

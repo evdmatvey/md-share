@@ -1,3 +1,33 @@
 packages:
   - 'apps/*'
   - 'packages/*'
+overrides:
+  'cross-spawn@7': '^7.1.1'
+  '@prisma/config>effect': '^3.22.1'
+  '@nestjs/cli>minimatch': '^11.0.10'
+  # Temporary: these releases still declare KaTeX ^0.16.0. See DEPENDENCY-AUDIT.md.
+  'rehype-katex>katex': '0.19.1'
+  'micromark-extension-math>katex': '0.19.1'
+allowBuilds:
+  '@prisma/engines': true
+  '@scarf/scarf': true
+  esbuild: true
+  lefthook: true
+  prisma: true
+  unrs-resolver: true
+minimumReleaseAgeExclude:
+  - lefthook-android-arm64@2.3.3
+  - lefthook-darwin-arm64@2.3.3
+  - lefthook-darwin-x64@2.3.3
+  - lefthook-freebsd-arm64@2.3.3
+  - lefthook-freebsd-x64@2.3.3
+  - lefthook-linux-arm64@2.3.3
+  - lefthook-linux-x64@2.3.3
+  - lefthook-openbsd-arm64@2.3.3
+  - lefthook-openbsd-x64@2.3.3
+  - lefthook-windows-arm64@2.3.3
+  - lefthook-windows-x64@2.3.3
+  - lefthook@2.3.3
+  - '@nestjs/common@12.7.3'
+  - '@nestjs/core@12.7.3'
+  - '@nestjs/platform-express@12.7.3'

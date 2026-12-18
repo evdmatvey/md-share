@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=https://lefthook.dev/schema.json
+glob_matcher: doublestar
+
+pre-commit:
+  parallel: true
+  jobs:
+    - name: web
+      root: apps/web/
+      group:
+        piped: true
+        jobs:
+          - name: prettier
+            glob: 'apps/web/**/*.{ts,tsx,css,mjs,cjs,js,json,md}'
+            run: pnpm exec prettier --write {staged_files}
+            stage_fixed: true
+          - name: eslint
+            glob: 'apps/web/**/*.{ts,tsx}'
+            run: pnpm exec eslint --fix {staged_files}
+            stage_fixed: true
+          - name: fsd
+            glob: 'apps/web/src/**'
+            run: pnpm run fsd:lint
+    - name: api
+      root: apps/api/
+      group:
+        piped: true
+        jobs:
+          - name: prettier
+            glob: 'apps/api/**/*.{ts,mjs,cjs,js,json,md}'
+            run: pnpm exec prettier --write {staged_files}
+            stage_fixed: true
+          - name: eslint
+            glob: 'apps/api/**/*.ts'
+            run: pnpm exec eslint --fix {staged_files}
+            stage_fixed: true
