@@ -1,7 +1,7 @@
 // @ts-check
 import eslint from '@eslint/js';
+import eslintConfigPrettier from 'eslint-config-prettier/flat';
 import importPlugin from 'eslint-plugin-import';
-import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended';
 import reactHooks from 'eslint-plugin-react-hooks';
 import { defineConfig } from 'eslint/config';
 import globals from 'globals';
@@ -24,7 +24,6 @@ export default defineConfig(
   {
     ignores: [
       'eslint.config.mjs',
-      '.prettierrc.cjs',
       'steiger.config.mjs',
       'vite.config.ts',
       'pwa-workbox.ts',
@@ -34,7 +33,7 @@ export default defineConfig(
   },
   eslint.configs.recommended,
   ...tseslint.configs.strictTypeChecked,
-  eslintPluginPrettierRecommended,
+  eslintConfigPrettier,
   {
     files: ['**/*.{ts,tsx}'],
     plugins: { import: importPlugin, 'react-hooks': reactHooks },
@@ -65,6 +64,7 @@ export default defineConfig(
           fixStyle: 'separate-type-imports',
         },
       ],
+      'sort-imports': ['error', { ignoreDeclarationSort: true }],
       'import/no-duplicates': ['error', { 'prefer-inline': false }],
       'import/no-restricted-paths': ['error', { zones: layerRestrictedPaths }],
       'no-restricted-imports': [
@@ -102,7 +102,6 @@ export default defineConfig(
       'no-console': 'warn',
       eqeqeq: ['error', 'always', { null: 'ignore' }],
       curly: ['error', 'all'],
-      'prettier/prettier': ['error', { endOfLine: 'auto' }],
     },
   },
 );

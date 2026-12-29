@@ -1,6 +1,6 @@
 import 'katex/dist/katex.min.css';
-import type { ComponentProps, RefObject } from 'react';
 import { memo, useEffect, useMemo, useState } from 'react';
+import type { ComponentProps, RefObject } from 'react';
 import ReactMarkdown from 'react-markdown';
 import type { Components } from 'react-markdown';
 import rehypeKatex from 'rehype-katex';

@@ -18,7 +18,11 @@ const fallbackApiError: ApiError = {
 };
 
 export type ApiRequestErrorKind =
-  'api' | 'network' | 'timeout' | 'canceled' | 'unknown';
+  | 'api'
+  | 'network'
+  | 'timeout'
+  | 'canceled'
+  | 'unknown';
 
 export const parseApiError = (value: unknown): ApiError | null => {
   const result = ApiErrorSchema.safeParse(value);
