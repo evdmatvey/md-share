@@ -1,3 +1,4 @@
+/* oxlint-disable typescript/consistent-type-imports -- NestJS uses runtime imports in decorator metadata. */
 import { Module, StandardSchemaSerializerInterceptor } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { APP_FILTER, APP_INTERCEPTOR, APP_PIPE } from '@nestjs/core';

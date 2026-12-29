@@ -7,8 +7,8 @@
     "build": "bun run --bun nest build && bun run --bun tsc-alias -p tsconfig.build.json",
     "start": "bun dist/main.js",
     "start:prod": "bun dist/main.js",
-    "lint": "bun run --bun eslint .",
-    "lint:fix": "bun run --bun eslint . --fix",
+    "lint": "bun run --bun oxlint .",
+    "lint:fix": "bun run --bun oxlint . --fix",
     "format": "bun run --bun oxfmt --check .",
     "format:fix": "bun run --bun oxfmt --write .",
     "prisma:generate": "bun run --bun prisma generate",
@@ -31,20 +31,13 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@eslint/js": "^9.39.5",
     "@nestjs/cli": "^12.0.15",
     "@nestjs/schematics": "^12.0.17",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.12",
     "@types/pg": "^8.23.1",
-    "eslint": "^9.39.5",
-    "eslint-config-prettier": "^10.2.0",
-    "eslint-import-resolver-typescript": "^4.4.6",
-    "eslint-plugin-import": "^2.32.0",
-    "globals": "^16.5.0",
     "prisma": "^7.10.1",
     "tsc-alias": "^1.9.12",
-    "typescript": "^6.0.3",
-    "typescript-eslint": "^8.75.0"
+    "typescript": "^6.0.3"
   }
 }

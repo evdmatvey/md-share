@@ -1,3 +1,4 @@
+/* oxlint-disable typescript/consistent-type-imports -- NestJS uses runtime imports in decorator metadata. */
 import { Injectable } from '@nestjs/common';
 import {
   type CreateShareRequest,

@@ -1,3 +1,4 @@
+/* oxlint-disable typescript/consistent-type-imports -- NestJS uses runtime imports in decorator metadata. */
 import { Module } from '@nestjs/common';
 import { PrismaModule } from '../prisma';
 import { SharesController } from './shares.controller';
