@@ -3,17 +3,16 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
-    "dev": "nest start --watch",
-    "build": "nest build && tsc-alias -p tsconfig.build.json",
-    "start": "node dist/main.js",
-    "start:prod": "node dist/main.js",
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
-    "format": "prettier --check .",
-    "format:fix": "prettier --write .",
-    "prisma:generate": "prisma generate",
-    "prisma:migrate": "prisma migrate dev",
-    "prepare": "prisma generate"
+    "dev": "bun run --bun nest start --watch --exec bun",
+    "build": "bun run --bun nest build && bun run --bun tsc-alias -p tsconfig.build.json",
+    "start": "bun dist/main.js",
+    "start:prod": "bun dist/main.js",
+    "lint": "bun run --bun eslint .",
+    "lint:fix": "bun run --bun eslint . --fix",
+    "format": "bun run --bun prettier --check .",
+    "format:fix": "bun run --bun prettier --write .",
+    "prisma:generate": "bun run --bun prisma generate",
+    "prisma:migrate": "bun run --bun prisma migrate dev"
   },
   "dependencies": {
     "@md-share/contracts": "workspace:*",

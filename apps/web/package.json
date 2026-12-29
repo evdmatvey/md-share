@@ -4,14 +4,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -p tsconfig.json --noEmit && vite build",
-    "preview": "vite preview",
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
-    "format": "prettier --check .",
-    "format:fix": "prettier --write .",
-    "fsd:lint": "steiger ./src"
+    "dev": "bun run --bun vite",
+    "build": "bun run --bun tsc -p tsconfig.json --noEmit && bun run --bun vite build",
+    "preview": "bun run --bun vite preview",
+    "lint": "bun run --bun eslint .",
+    "lint:fix": "bun run --bun eslint . --fix",
+    "format": "bun run --bun prettier --check .",
+    "format:fix": "bun run --bun prettier --write .",
+    "fsd:lint": "bun run --bun steiger ./src"
   },
   "dependencies": {
     "@codemirror/lang-markdown": "^6.5.3",
