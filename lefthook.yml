@@ -9,9 +9,9 @@ pre-commit:
       group:
         piped: true
         jobs:
-          - name: prettier
+          - name: oxfmt
             glob: 'apps/web/**/*.{ts,tsx,css,mjs,cjs,js,json,md}'
-            run: bun run --bun prettier --write {staged_files}
+            run: bun run --bun oxfmt --write {staged_files}
             stage_fixed: true
           - name: eslint
             glob: 'apps/web/**/*.{ts,tsx}'
@@ -25,9 +25,9 @@ pre-commit:
       group:
         piped: true
         jobs:
-          - name: prettier
+          - name: oxfmt
             glob: 'apps/api/**/*.{ts,mjs,cjs,js,json,md}'
-            run: bun run --bun prettier --write {staged_files}
+            run: bun run --bun oxfmt --write {staged_files}
             stage_fixed: true
           - name: eslint
             glob: 'apps/api/**/*.ts'

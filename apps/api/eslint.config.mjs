@@ -1,7 +1,7 @@
 // @ts-check
 import eslint from '@eslint/js';
+import eslintConfigPrettier from 'eslint-config-prettier/flat';
 import importPlugin from 'eslint-plugin-import';
-import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
@@ -9,7 +9,6 @@ export default tseslint.config(
   {
     ignores: [
       'eslint.config.mjs',
-      '.prettierrc.cjs',
       'dist',
       'generated',
       'src/generated',
@@ -18,7 +17,7 @@ export default tseslint.config(
   },
   eslint.configs.recommended,
   ...tseslint.configs.strictTypeChecked,
-  eslintPluginPrettierRecommended,
+  eslintConfigPrettier,
   {
     files: ['**/*.ts'],
     plugins: { import: importPlugin },
@@ -52,11 +51,11 @@ export default tseslint.config(
           fixStyle: 'separate-type-imports',
         },
       ],
+      'sort-imports': ['error', { ignoreDeclarationSort: true }],
       'import/no-duplicates': ['error', { 'prefer-inline': false }],
       'no-console': 'warn',
       eqeqeq: ['error', 'always', { null: 'ignore' }],
       curly: ['error', 'all'],
-      'prettier/prettier': ['error', { endOfLine: 'auto' }],
     },
   },
   {

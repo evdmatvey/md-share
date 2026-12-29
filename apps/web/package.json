@@ -9,8 +9,8 @@
     "preview": "bun run --bun vite preview",
     "lint": "bun run --bun eslint .",
     "lint:fix": "bun run --bun eslint . --fix",
-    "format": "bun run --bun prettier --check .",
-    "format:fix": "bun run --bun prettier --write .",
+    "format": "bun run --bun oxfmt --check .",
+    "format:fix": "bun run --bun oxfmt --write .",
     "fsd:lint": "bun run --bun steiger ./src"
   },
   "dependencies": {
@@ -46,7 +46,6 @@
   "devDependencies": {
     "@eslint/js": "^9.39.5",
     "@feature-sliced/steiger-plugin": "^0.8.2",
-    "@trivago/prettier-plugin-sort-imports": "^5.2.2",
     "@types/hast": "3.0.5",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
@@ -56,10 +55,8 @@
     "eslint-config-prettier": "^10.2.0",
     "eslint-import-resolver-typescript": "^4.4.6",
     "eslint-plugin-import": "^2.32.0",
-    "eslint-plugin-prettier": "^5.5.7",
     "eslint-plugin-react-hooks": "^5.2.0",
     "globals": "^16.5.0",
-    "prettier": "^3.10.2",
     "rollup": "^4.71.0",
     "steiger": "^0.10.0",
     "typescript": "^5.9.3",

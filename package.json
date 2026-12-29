@@ -17,7 +17,8 @@
     "prepare": "bun run --filter @md-share/contracts build && bun run --filter @md-share/api prisma:generate && bun run --bun lefthook install"
   },
   "devDependencies": {
-    "lefthook": "^2.3.3"
+    "lefthook": "^2.3.3",
+    "oxfmt": "0.85.0"
   },
   "workspaces": [
     "apps/*",

@@ -1,0 +1,100 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 80,
+  "tabWidth": 2,
+  "trailingComma": "all",
+  "singleQuote": true,
+  "semi": true,
+  "endOfLine": "lf",
+  "sortPackageJson": false,
+  "ignorePatterns": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "apps/api/generated/**",
+    "apps/api/src/generated/**"
+  ],
+  "overrides": [
+    {
+      "files": ["apps/api/**/*"],
+      "options": {
+        "sortImports": {
+          "customGroups": [
+            {
+              "groupName": "nestjs",
+              "elementNamePattern": ["@nestjs/**"]
+            },
+            {
+              "groupName": "generated",
+              "elementNamePattern": ["@generated/**"]
+            },
+            {
+              "groupName": "api-internal",
+              "elementNamePattern": ["@/**"]
+            },
+            {
+              "groupName": "relative-parent",
+              "elementNamePattern": ["../**"]
+            },
+            {
+              "groupName": "relative-sibling",
+              "elementNamePattern": ["./**"]
+            }
+          ],
+          "groups": [
+            "nestjs",
+            ["builtin", "external", "type", "subpath"],
+            "generated",
+            "api-internal",
+            "relative-parent",
+            "relative-sibling",
+            "unknown"
+          ],
+          "order": "asc",
+          "newlinesBetween": false,
+          "sortSideEffects": false
+        }
+      }
+    },
+    {
+      "files": ["apps/web/**/*"],
+      "options": {
+        "sortImports": {
+          "customGroups": [
+            {
+              "groupName": "app-layer",
+              "elementNamePattern": ["@app/**"]
+            },
+            {
+              "groupName": "pages-layer",
+              "elementNamePattern": ["@pages/**"]
+            },
+            {
+              "groupName": "shared-layer",
+              "elementNamePattern": ["@shared/**"]
+            },
+            {
+              "groupName": "relative-parent",
+              "elementNamePattern": ["../**"]
+            },
+            {
+              "groupName": "relative-sibling",
+              "elementNamePattern": ["./**"]
+            }
+          ],
+          "groups": [
+            ["builtin", "external", "type", "subpath"],
+            "app-layer",
+            "pages-layer",
+            "shared-layer",
+            "relative-parent",
+            "relative-sibling",
+            "unknown"
+          ],
+          "order": "asc",
+          "newlinesBetween": false,
+          "sortSideEffects": false
+        }
+      }
+    }
+  ]
+}

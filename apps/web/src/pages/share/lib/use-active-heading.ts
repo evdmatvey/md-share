@@ -1,5 +1,5 @@
-import type { RefObject } from 'react';
 import { useEffect, useState } from 'react';
+import type { RefObject } from 'react';
 
 export const useActiveHeading = (
   contentRef: RefObject<HTMLDivElement | null>,

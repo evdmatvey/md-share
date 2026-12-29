@@ -1,5 +1,5 @@
-import styles from './RouteFallback.module.css';
 import { appMessages } from './messages/strings';
+import styles from './RouteFallback.module.css';
 
 export const RouteFallback = () => {
   return (

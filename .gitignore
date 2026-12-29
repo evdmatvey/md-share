@@ -35,6 +35,7 @@ apps/api/prisma/*.db-journal
 Thumbs.db
 .idea/
 .cursor/
+.zed/
 .vscode/*
 !.vscode/extensions.json
 
