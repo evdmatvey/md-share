@@ -1,22 +1,41 @@
 {
   "name": "md-share",
   "private": true,
-  "packageManager": "pnpm@12.29.0",
+  "packageManager": "bun@1.5.0",
   "engines": {
-    "node": "26.x"
+    "bun": "1.5.x"
   },
   "scripts": {
-    "dev": "pnpm run --parallel --filter @md-share/web --filter @md-share/api dev",
-    "dev:web": "pnpm --filter @md-share/web dev",
-    "dev:api": "pnpm --filter @md-share/api dev",
-    "build": "pnpm -r --if-present build",
-    "lint": "pnpm -r --if-present lint",
-    "lint:fix": "pnpm -r --if-present lint:fix",
-    "format": "pnpm -r --if-present format",
-    "format:fix": "pnpm -r --if-present format:fix",
-    "prepare": "lefthook install"
+    "dev": "bun run --filter @md-share/contracts build && bun run --bun --parallel --filter '@md-share/*' dev",
+    "dev:web": "bun run --bun --filter @md-share/web dev",
+    "dev:api": "bun run --filter @md-share/contracts build && bun run --bun --filter @md-share/api dev",
+    "build": "bun run --bun --filter '@md-share/*' --if-present build",
+    "lint": "bun run --bun --filter '@md-share/*' --if-present lint",
+    "lint:fix": "bun run --bun --filter '@md-share/*' --if-present lint:fix",
+    "format": "bun run --bun --filter '@md-share/*' --if-present format",
+    "format:fix": "bun run --bun --filter '@md-share/*' --if-present format:fix",
+    "prepare": "bun run --filter @md-share/contracts build && bun run --filter @md-share/api prisma:generate && bun run --bun lefthook install"
   },
   "devDependencies": {
     "lefthook": "^2.3.3"
-  }
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "overrides": {
+    "cross-spawn@7": "^7.1.1",
+    "@prisma/config>effect": "^3.22.1",
+    "@nestjs/cli>minimatch": "^11.0.10",
+    "rehype-katex>katex": "0.19.1",
+    "micromark-extension-math>katex": "0.19.1"
+  },
+  "trustedDependencies": [
+    "@prisma/engines",
+    "@scarf/scarf",
+    "esbuild",
+    "lefthook",
+    "prisma",
+    "unrs-resolver"
+  ]
 }

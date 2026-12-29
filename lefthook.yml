@@ -11,15 +11,15 @@ pre-commit:
         jobs:
           - name: prettier
             glob: 'apps/web/**/*.{ts,tsx,css,mjs,cjs,js,json,md}'
-            run: pnpm exec prettier --write {staged_files}
+            run: bun run --bun prettier --write {staged_files}
             stage_fixed: true
           - name: eslint
             glob: 'apps/web/**/*.{ts,tsx}'
-            run: pnpm exec eslint --fix {staged_files}
+            run: bun run --bun eslint --fix {staged_files}
             stage_fixed: true
           - name: fsd
             glob: 'apps/web/src/**'
-            run: pnpm run fsd:lint
+            run: bun run --bun fsd:lint
     - name: api
       root: apps/api/
       group:
@@ -27,9 +27,9 @@ pre-commit:
         jobs:
           - name: prettier
             glob: 'apps/api/**/*.{ts,mjs,cjs,js,json,md}'
-            run: pnpm exec prettier --write {staged_files}
+            run: bun run --bun prettier --write {staged_files}
             stage_fixed: true
           - name: eslint
             glob: 'apps/api/**/*.ts'
-            run: pnpm exec eslint --fix {staged_files}
+            run: bun run --bun eslint --fix {staged_files}
             stage_fixed: true

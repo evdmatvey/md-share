@@ -1,0 +1,22 @@
+[install]
+linker = "hoisted"
+minimumReleaseAgeExcludes = [
+  "lefthook-android-arm64@2.3.3",
+  "lefthook-darwin-arm64@2.3.3",
+  "lefthook-darwin-x64@2.3.3",
+  "lefthook-freebsd-arm64@2.3.3",
+  "lefthook-freebsd-x64@2.3.3",
+  "lefthook-linux-arm64@2.3.3",
+  "lefthook-linux-x64@2.3.3",
+  "lefthook-openbsd-arm64@2.3.3",
+  "lefthook-openbsd-x64@2.3.3",
+  "lefthook-windows-arm64@2.3.3",
+  "lefthook-windows-x64@2.3.3",
+  "lefthook@2.3.3",
+  "@nestjs/common@12.7.3",
+  "@nestjs/core@12.7.3",
+  "@nestjs/platform-express@12.7.3"
+]
+
+[run]
+bun = true
