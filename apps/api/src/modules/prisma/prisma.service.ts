@@ -1,3 +1,4 @@
+/* oxlint-disable typescript/consistent-type-imports -- NestJS uses runtime imports in decorator metadata. */
 import { Injectable, OnModuleDestroy } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { PrismaPg } from '@prisma/adapter-pg';

@@ -1,3 +1,4 @@
+/* oxlint-disable typescript/consistent-type-imports -- NestJS uses runtime imports in decorator metadata. */
 import { Catch, HttpException, HttpStatus, Logger } from '@nestjs/common';
 import type { ArgumentsHost, ExceptionFilter } from '@nestjs/common';
 import { HttpAdapterHost } from '@nestjs/core';
