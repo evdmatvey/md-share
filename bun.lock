@@ -13,7 +13,7 @@
     },
     "apps/api": {
       "name": "@md-share/api",
-      "version": "0.0.0",
+      "version": "1.0.2",
       "dependencies": {
         "@md-share/contracts": "workspace:*",
         "@nestjs/common": "^12.7.3",
@@ -43,7 +43,7 @@
     },
     "apps/web": {
       "name": "@md-share/web",
-      "version": "0.0.0",
+      "version": "1.0.2",
       "dependencies": {
         "@codemirror/lang-markdown": "^6.5.3",
         "@codemirror/language": "^6.13.1",
