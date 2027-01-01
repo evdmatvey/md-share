@@ -1,63 +1,84 @@
-# MDShare
+# md-share
 
-Веб приложение для шаринга текста в .md формате
+md-share позволяет публиковать Markdown-документы и делиться ими по короткой
+ссылке. Напишите текст, проверьте его в предпросмотре и отправьте ссылку читателю.
 
-- `apps/web` — React 19 + Vite
-- `apps/api` — NestJS + Prisma 7
-- `packages/contracts` — общие Zod-схемы
+![Редактор md-share: исходный Markdown слева и предпросмотр справа](assets/readme/editor.png)
 
-## Требования
+## Что умеет
 
-- Node.js 26.15.0 (см. `.nvmrc`)
-- pnpm 12.29.0 (закреплён в `package.json`)
-- Docker (Postgres)
+- Редактор с предпросмотром: результат виден во время работы над текстом.
+- Публикация и чтение документов по короткой ссылке без регистрации.
+- Таблицы, списки задач, формулы и подсветка кода.
+- Оглавление с переходами к заголовкам и копирование исходного Markdown.
+- Интерфейс для компьютеров и мобильных устройств, светлая и тёмная темы.
+- Сохранение черновика в браузере.
 
 ## Быстрый старт
 
+Для локального запуска понадобятся:
+
+- Git.
+- Bun **1.5.0** (версия закреплена в `package.json`).
+- Docker с Docker Compose для запуска PostgreSQL 18.
+
+### 1. Установите зависимости
+
 ```bash
+git clone https://github.com/evdmatvey/md-share.git
+cd md-share
 cp .env.example .env
-
-pnpm install
-docker compose up -d
-pnpm --filter @md-share/api prisma:migrate
-pnpm dev
+bun install --frozen-lockfile
 ```
 
-Конфигурация — один файл `.env` в корне: Postgres (`POSTGRES_*`), API (`PORT`, `DATABASE_URL`, `CORS_ORIGIN`), web (`VITE_PORT`, `VITE_API_URL`).
+Все дальнейшие команды выполняйте из корня проекта. В файле `.env` задаются
+параметры PostgreSQL и подключения к БД, порт API и адреса веб-приложения.
+Для локального запуска подойдут значения из `.env.example`.
 
-## Команды
-
-| Команда                                       | Что делает            |
-| --------------------------------------------- | --------------------- |
-| `pnpm dev`                                    | web + api параллельно |
-| `pnpm dev:web`                                | Vite                  |
-| `pnpm dev:api`                                | Nest watch            |
-| `pnpm build`                                  | сборка всех пакетов   |
-| `pnpm lint` / `pnpm format`                   | проверки              |
-| `pnpm --filter @md-share/web fsd:lint`        | Steiger               |
-| `pnpm --filter @md-share/api prisma:generate` | Prisma Client         |
-| `pnpm --filter @md-share/api prisma:migrate`  | миграции              |
-
-Отчёт об обновлениях и оставшихся уязвимостях: [DEPENDENCY-AUDIT.md](DEPENDENCY-AUDIT.md).
-
-## Git hooks
-
-Lefthook устанавливает pre-commit при `pnpm install`. Web и API проверяются
-параллельно; внутри каждого приложения сначала выполняется Prettier, затем ESLint.
-При изменениях в `apps/web/src` после них запускается Steiger для всего `src`.
-Prettier и ESLint обрабатывают только staged-файлы подходящих расширений.
-
-Для существующего клона с Husky один раз перед `pnpm install` проверьте
-`git config --local --get core.hooksPath`. Если значение — `.husky/_`, выполните:
+### 2. Подготовьте базу данных
 
 ```bash
-git config --local --unset core.hooksPath
-pnpm install
+docker compose up -d postgres
+docker compose exec postgres pg_isready -U mdshare -d mdshare
 ```
 
-Ручной запуск проверок: `pnpm exec lefthook run pre-commit`.
-Повторная установка хуков: `pnpm exec lefthook install`.
+Дождитесь ответа `accepting connections`. Если база ещё запускается, повторите
+проверку. Затем примените миграции:
 
-Автоисправления добавляются в индекс вместе со всем содержимым обработанного
-файла. При ошибке коммит блокируется, но внесённые исправления остаются для
-просмотра и повторного коммита.
+```bash
+bun run --filter @md-share/api prisma:migrate
+```
+
+Если вы изменили имя пользователя или БД в `.env`, укажите их и в команде проверки.
+
+### 3. Запустите приложение
+
+```bash
+bun dev
+```
+
+Команда запускает веб-приложение и API. Откройте [http://localhost:5173](http://localhost:5173).
+API доступен на порту `3000`. Документация API и форма для проверки запросов
+находятся в [Swagger UI](http://localhost:3000/docs).
+
+## Структура проекта
+
+```text
+apps/
+  web/                 Интерфейс — React + Vite
+  api/                 API — NestJS + Prisma, хранение в PostgreSQL
+packages/
+  contracts/           Общие Zod-схемы и типы для web и API
+```
+
+## Развитие
+
+В версии 2.0 хотим сделать путь от текста до готовой ссылки короче, а чтение
+документов удобнее. Переработаем интерфейс для компьютеров и телефонов, завершим
+свою дизайн-систему. В технической части планируем перейти на Next.js
+и пересмотреть устройство бэкенда.
+
+После этого добавим больше настроек публикации и отображения Markdown,
+поддержку других языков и пользовательские настройки. Также в планах сбор
+обратной связи, продуктовая аналитика и мониторинг. Перед выпуском проверим
+приложение, поработаем над скоростью и доступностью.
