@@ -1,0 +1,30 @@
+{
+  "name": "@md-share/ui-kit",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "bun run --bun tsc -p tsconfig.json --noEmit",
+    "lint": "bun run --bun oxlint .",
+    "lint:fix": "bun run --bun oxlint . --fix",
+    "format": "bun run --bun oxfmt --check .",
+    "format:fix": "bun run --bun oxfmt --write ."
+  },
+  "peerDependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.3"
+  }
+}

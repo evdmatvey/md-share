@@ -16,7 +16,7 @@
   "ignorePatterns": [
     "**/node_modules/**",
     "**/dist/**",
-    "packages/**",
+    "packages/contracts/**",
     "apps/api/generated/**",
     "apps/api/src/generated/**",
     "apps/api/prisma.config.ts",
@@ -281,6 +281,16 @@
     ]
   },
   "overrides": [
+    {
+      "files": ["packages/ui-kit/**/*"],
+      "env": {
+        "browser": true
+      },
+      "rules": {
+        "react/rules-of-hooks": "error",
+        "react/exhaustive-deps": "warn"
+      }
+    },
     {
       "files": ["apps/api/**/*"],
       "env": {
