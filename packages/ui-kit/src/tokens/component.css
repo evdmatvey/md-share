@@ -1,0 +1,55 @@
+:root {
+  --button-height-default: var(--control-md);
+  --button-height-small: var(--control-sm);
+  --button-height-large: var(--control-lg);
+  --button-radius: var(--radius-6);
+  --button-icon-small: var(--icon-sm);
+  --button-icon-default: var(--icon-md);
+  --button-gap-small: var(--space-6);
+  --button-gap-default: var(--space-8);
+  --button-padding-x: var(--space-12);
+  --button-spinner-size: var(--icon-sm);
+
+  --field-radius: var(--radius-6);
+  --field-height-default: var(--control-md);
+  --field-height-small: var(--control-sm);
+  --field-height-large: var(--control-lg);
+  --field-padding-x: var(--space-12);
+  --field-gap-small: var(--space-6);
+  --field-gap-default: var(--space-8);
+  --field-icon-small: var(--icon-sm);
+  --field-icon-default: var(--icon-md);
+  --field-action-size-default: var(--inner-action-md);
+  --field-action-icon-default: var(--control-sm);
+  --field-action-size-small: var(--inner-action-sm);
+  --field-action-size-large: var(--inner-action-lg);
+  --field-action-icon-small: var(--icon-sm);
+  --field-action-icon-large: var(--icon-md);
+
+  --menu-radius: var(--radius-8);
+  --menu-item-radius: var(--radius-4);
+
+  --dialog-radius: var(--radius-12);
+
+  --sheet-radius: var(--radius-12);
+
+  --segmented-radius: var(--radius-6);
+  --segmented-item-radius: var(--radius-4);
+
+  --toast-radius: var(--radius-8);
+
+  --textarea-min-height-sm: var(--space-64);
+  --textarea-min-height-default: var(--space-80);
+  --textarea-min-height-lg: var(--space-96);
+  --textarea-padding-x-sm: var(--space-8);
+  --textarea-padding-y-sm: var(--space-6);
+  --textarea-padding-y: var(--space-8);
+  --textarea-padding-x: var(--space-12);
+  --textarea-padding-y-lg: var(--space-12);
+  --textarea-radius: var(--radius-6);
+
+  --selection-gap: var(--space-8);
+
+  --segment-padding: 3px;
+  --segment-gap: 3px;
+}
