@@ -1,6 +1,6 @@
 {
   "name": "@md-share/api",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": true,
   "scripts": {
     "dev": "bun run --bun nest start --watch --exec bun",
