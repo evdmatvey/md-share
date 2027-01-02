@@ -14,7 +14,7 @@
     "lint:fix": "bun run --bun --filter '@md-share/*' --if-present lint:fix",
     "format": "bun run --bun --filter '@md-share/*' --if-present format",
     "format:fix": "bun run --bun --filter '@md-share/*' --if-present format:fix",
-    "prepare": "bun run --filter @md-share/contracts build && bun run --filter @md-share/api prisma:generate && bun run --bun lefthook install"
+    "prepare": "bun run --filter @md-share/contracts build && bun run --filter @md-share/api prisma:generate && if [ \"${CI:-}\" != \"true\" ]; then bun run --bun lefthook install; fi"
   },
   "devDependencies": {
     "lefthook": "^2.3.3",

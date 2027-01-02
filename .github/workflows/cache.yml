@@ -1,0 +1,33 @@
+name: Cache dependencies
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - bun.lock
+      - bunfig.toml
+      - package.json
+      - .github/actions/setup-project/**
+      - .github/workflows/cache.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dependency-cache-main
+  cancel-in-progress: false
+
+jobs:
+  warm:
+    if: github.ref == 'refs/heads/main'
+    name: Cache dependencies
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+      - name: Cache dependencies
+        uses: ./.github/actions/setup-project
+        with:
+          cache-only: 'true'

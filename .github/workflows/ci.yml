@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  CI: 'true'
+  DATABASE_URL: postgresql://ci:ci@localhost:5432/ci
+  VITE_API_URL: /api
+  VITE_SITE_URL: https://md.evdmatvey.ru
+
+jobs:
+  quality:
+    name: Check code
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+      - name: Set up project
+        uses: ./.github/actions/setup-project
+      - name: Check source formatting
+        run: bun run format
+      - name: Check repository formatting
+        run: bun run --bun oxfmt --check .github scripts deploy package.json README.md
+      - name: Lint code
+        run: bun run lint
+      - name: Check web structure
+        run: bun run --filter @md-share/web fsd:lint
+      - name: Check UI kit types
+        run: bun run --filter @md-share/ui-kit typecheck
+
+  build-api:
+    name: Build API
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+      - name: Set up project
+        uses: ./.github/actions/setup-project
+      - name: Build API
+        run: bun run --filter @md-share/api build
+
+  build-web:
+    name: Build web
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+      - name: Set up project
+        uses: ./.github/actions/setup-project
+      - name: Build web
+        run: bun run --filter @md-share/web build
+
+  result:
+    name: CI
+    if: always()
+    needs: [quality, build-api, build-web]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check results
+        env:
+          QUALITY_RESULT: ${{ needs.quality.result }}
+          API_RESULT: ${{ needs.build-api.result }}
+          WEB_RESULT: ${{ needs.build-web.result }}
+        run: |
+          test "$QUALITY_RESULT" = success
+          test "$API_RESULT" = success
+          test "$WEB_RESULT" = success
