@@ -1,0 +1,77 @@
+:root {
+  --space-0: 0px;
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-80: 80px;
+  --space-96: 96px;
+
+  --radius-0: 0px;
+  --radius-2: 2px;
+  --radius-4: 4px;
+  --radius-6: 6px;
+  --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-full: 999px;
+
+  --control-sm: 28px;
+  --control-md: 36px;
+  --control-lg: 44px;
+
+  --icon-sm: 16px;
+  --icon-md: 20px;
+  --icon-lg: 24px;
+  --icon-stroke: 1.75px;
+
+  --layout-header: 56px;
+  --layout-toolbar: 44px;
+  --layout-workspace-gutter: 16px;
+  --layout-panel-padding: 24px;
+  --layout-reader-padding: 32px;
+  --layout-reader-comfortable: 760px;
+  --layout-reader-wide: 1200px;
+  --layout-outline-width: 240px;
+  --layout-outline-gap: 48px;
+  --layout-mobile-action-bar: 64px;
+  --layout-touch-target: 44px;
+  --layout-mobile-reader-padding: 20px;
+  --layout-mobile-workspace-gutter: 8px;
+  --layout-mobile-panel-padding: 16px;
+
+  --border-default: 1px;
+  --border-field-focus-light: 1.5px;
+  --border-field-invalid-focus-light: 2px;
+  --border-focus-ring: 2px;
+  --border-focus-offset: 3px;
+
+  --overlay-offset: 6px;
+  --overlay-backdrop-opacity: 0.36;
+
+  --menu-padding: 4px;
+  --menu-item-height: 36px;
+
+  --popover-padding: 16px;
+
+  --dialog-padding: 24px;
+
+  --sheet-padding: 16px;
+
+  --motion-menu-ms: 180ms;
+  --motion-popover-ms: 180ms;
+  --motion-dialog-ms: 240ms;
+  --motion-sheet-ms: 320ms;
+  --motion-tooltip-delay-ms: 450ms;
+
+  --inner-action-sm: 24px;
+  --inner-action-md: 28px;
+  --inner-action-lg: 36px;
+}
