@@ -1,0 +1,62 @@
+name: Deploy production
+
+on:
+  workflow_dispatch:
+    inputs:
+      api_tag:
+        description: 'API tag (api/vX.Y.Z); empty = keep current API'
+        required: false
+        type: string
+      web_tag:
+        description: 'Web tag (web/vX.Y.Z); empty = keep current web'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: md-share-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy production
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    environment: production
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      API_TAG: ${{ inputs.api_tag }}
+      WEB_TAG: ${{ inputs.web_tag }}
+      DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+      DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
+      DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Check artifacts
+        run: python3 scripts/check_artifacts.py --api "$API_TAG" --web "$WEB_TAG"
+      - name: Configure SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d "$HOME/.ssh"
+          printf '%s\n' "$SSH_PRIVATE_KEY" > "$HOME/.ssh/id_ed25519"
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          chmod 600 "$HOME/.ssh/id_ed25519" "$HOME/.ssh/known_hosts"
+      - name: Deploy versions
+        run: bash scripts/deploy.sh
+      - name: Write summary
+        if: always()
+        run: |
+          if [ -f deployment-summary.md ]; then
+            cat deployment-summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Remove SSH key
+        if: always()
+        run: rm -f "$HOME/.ssh/id_ed25519"

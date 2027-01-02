@@ -45,3 +45,7 @@ Thumbs.db
 *.pid
 *.seed
 *.pid.lock
+
+# Python delivery helpers
+__pycache__/
+*.pyc

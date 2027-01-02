@@ -1,0 +1,37 @@
+md.evdmatvey.ru {
+	encode zstd gzip
+	log
+
+	@api path /api /api/*
+	handle @api {
+		reverse_proxy 127.0.0.1:3101
+	}
+
+	@workbox path_regexp workbox ^/workbox-[a-zA-Z0-9_-]+\.js$
+	handle @workbox {
+		root * /srv/md-share/assets
+		header Cache-Control "public, max-age=31536000, immutable"
+		file_server
+	}
+
+	# Shared append-only assets keep old tabs/PWA working after a release.
+	handle /assets/* {
+		root * /srv/md-share
+		header Cache-Control "public, max-age=31536000, immutable"
+		file_server
+	}
+
+	handle {
+		root * /srv/md-share/current
+		header Cache-Control "no-cache"
+		# Missing script/style files must be 404, never the SPA HTML fallback.
+		@static path_regexp static \.[a-zA-Z0-9]+$
+		handle @static {
+			file_server
+		}
+		handle {
+			try_files {path} /index.html
+			file_server
+		}
+	}
+}
